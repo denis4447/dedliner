@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- Meta-теги -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Content Security Policy (CSP) - защита от XSS и инъекций -->
+    <!-- Примечание: При открытии через file:// CSP может блокировать некоторые ресурсы -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' data: file: blob:; manifest-src 'self' file:; base-uri 'self'; form-action 'self'">
+    
+    <!-- SEO Meta-теги -->
+    <meta name="title" content="Student Deadline Visualizer — Визуализатор дедлайнов">
+    <meta name="description" content="Современное веб-приложение для отслеживания учебных задач и дедлайнов в стиле неоморфизм. Тепловая карта, умная сортировка, экспорт в календарь.">
+    <meta name="keywords" content="дедлайны, задачи, студенты, визуализатор, календарь, планировщик, неоморфизм">
+    <meta name="author" content="Student Deadline Visualizer Team">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#6c5ce7">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Student Deadline Visualizer — Визуализатор дедлайнов">
+    <meta property="og:description" content="Современное веб-приложение для отслеживания учебных задач и дедлайнов в стиле неоморфизм.">
+    <meta property="og:image" content="assets/favicon.svg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Student Deadline Visualizer — Визуализатор дедлайнов">
+    <meta property="twitter:description" content="Современное веб-приложение для отслеживания учебных задач и дедлайнов в стиле неоморфизм.">
+    <meta property="twitter:image" content="assets/favicon.svg">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+    <title>Student Deadline Visualizer — Визуализатор дедлайнов</title>
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <div class="header-content">
+                <h1 class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.5 2H20V22H6.5A2.5 2.5 0 0 1 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 6V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="12" cy="15" r="1" fill="currentColor"/>
+                    </svg>
+                    <span>Deadline Visualizer</span>
+                </h1>
+                <div class="header-controls">
+                    <!-- Переключатель темы -->
+                    <button class="btn-icon theme-toggle" id="themeToggle" aria-label="Переключить тему" aria-pressed="false" type="button">
+                        <svg class="icon-light" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 1V3M12 21V23M23 12H21M3 12H1M20.66 3.34L19.07 4.93M4.93 19.07L3.34 20.66M20.66 20.66L19.07 19.07M4.93 4.93L3.34 3.34" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <svg class="icon-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Режим фокусировки -->
+                    <button class="btn-icon focus-toggle" id="focusToggle" aria-label="Режим фокусировки" aria-pressed="false" type="button">
+                        <svg class="icon-focus" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 2V4M12 20V22M2 12H4M20 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Профиль пользователя -->
+                    <button class="btn-icon profile-toggle" id="profileToggle" aria-label="Профиль пользователя" aria-expanded="false" aria-controls="profileSection" type="button">
+                        <svg class="icon-profile" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <!-- User Profile Section (скрыта по умолчанию) -->
+            <section class="profile-section neumorphic-card hidden" id="profileSection" aria-labelledby="profileTitle">
+                <h2 id="profileTitle" class="section-title">Профиль пользователя</h2>
+                <div class="profile-content">
+                    <div class="form-group">
+                        <label for="userName">Ваше имя</label>
+                        <input type="text" id="userName" placeholder="Введите ваше имя" maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="userIdDisplay">Ваш ID</label>
+                        <input type="text" id="userIdDisplay" readonly aria-readonly="true">
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-secondary" id="saveProfileBtn">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16L21 8V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M17 21V13H7V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 3V8H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Сохранить
+                        </button>
+                        <button class="btn-secondary" id="exportDataBtn">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Экспорт данных
+                        </button>
+                        <label class="btn-secondary" for="importDataInput">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Импорт данных
+                            <input type="file" id="importDataInput" accept=".json" hidden>
+                        </label>
+                        <button class="btn-danger" id="resetDataBtn">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10.29 3.86L1.82 18C1.64 18.3 1.55 18.65 1.55 19C1.55 19.35 1.64 19.7 1.82 20C2 20.3 2.24 20.55 2.54 20.73C2.84 20.91 3.18 21 3.53 21H20.49C20.84 21 21.18 20.91 21.48 20.73C21.78 20.55 22.02 20.3 22.2 20C22.38 19.7 22.47 19.35 22.47 19C22.47 18.65 22.38 18.3 22.2 18L13.73 3.86C13.55 3.56 13.31 3.31 13.01 3.13C12.71 2.95 12.37 2.86 12.02 2.86C11.67 2.86 11.33 2.95 11.03 3.13C10.73 3.31 10.49 3.56 10.31 3.86H10.29Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 9V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="17" r="1" fill="currentColor"/>
+                            </svg>
+                            Сброс данных
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task Form Section -->
+            <section class="form-section neumorphic-card" aria-labelledby="formTitle">
+                <h2 id="formTitle" class="section-title">Добавить задачу</h2>
+                <form class="task-form" id="taskForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject">Предмет</label>
+                            <input type="text" id="subject" placeholder="Например: Математика" required maxlength="100" autocomplete="off">
+                            <span class="error-message" id="subjectError" role="alert" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Описание</label>
+                            <input type="text" id="description" placeholder="Что нужно сделать?" required maxlength="200" autocomplete="off">
+                            <span class="error-message" id="descriptionError" role="alert" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="deadlineDate">Дата дедлайна</label>
+                            <input type="date" id="deadlineDate" required>
+                            <span class="error-message" id="dateError" role="alert" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="deadlineTime">Время дедлайна</label>
+                            <input type="time" id="deadlineTime" required>
+                            <span class="error-message" id="timeError" role="alert" aria-live="polite"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Приоритет</label>
+                            <select id="priority" required>
+                                <option value="low">Низкий</option>
+                                <option value="medium" selected>Средний</option>
+                                <option value="high">Высокий</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Добавить задачу
+                    </button>
+                </form>
+            </section>
+
+            <!-- Stress Heatmap Section -->
+            <section class="heatmap-section neumorphic-card" aria-labelledby="heatmapTitle">
+                <h2 id="heatmapTitle" class="section-title">Тепловая карта дедлайнов</h2>
+                <div class="heatmap-container" id="heatmapContainer" role="img" aria-label="Тепловая карта дедлайнов на 14 дней">
+                    <!-- Дни будут сгенерированы JavaScript -->
+                </div>
+                <div class="heatmap-legend" role="list" aria-label="Легенда тепловой карты">
+                    <span class="legend-item" role="listitem">
+                        <span class="legend-color low-stress" aria-hidden="true"></span> Низкий
+                    </span>
+                    <span class="legend-item" role="listitem">
+                        <span class="legend-color medium-stress" aria-hidden="true"></span> Средний
+                    </span>
+                    <span class="legend-item" role="listitem">
+                        <span class="legend-color high-stress" aria-hidden="true"></span> Высокий
+                    </span>
+                    <span class="legend-item" role="listitem">
+                        <span class="legend-color critical-stress" aria-hidden="true"></span> Критический
+                    </span>
+                </div>
+            </section>
+
+            <!-- Tasks List Section -->
+            <section class="tasks-section neumorphic-card" aria-labelledby="tasksTitle">
+                <div class="tasks-header">
+                    <h2 id="tasksTitle" class="section-title">Список задач</h2>
+                    <div class="tasks-controls">
+                        <span class="task-count" id="taskCount" aria-live="polite">0 задач</span>
+                        <button class="btn-secondary" id="sortByPanic" aria-pressed="false" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12C11 10.5 9 10 9 7.5C9 5.5 10.5 4 12.5 4C14.5 4 16 5.5 16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 18V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 22H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 14V18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Паника-метр
+                        </button>
+                    </div>
+                </div>
+                <div class="tasks-list" id="tasksList" role="list" aria-live="polite">
+                    <!-- Задачи будут сгенерированы JavaScript -->
+                </div>
+                <div class="empty-state visible" id="emptyState" role="status">
+                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 4H10V10H4V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M14 4H20V10H14V4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 14H10V20H4V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M17 14L19 17L21 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19 17V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p>Нет активных задач</p>
+                    <span class="empty-hint">Добавьте первую задачу выше</span>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <p>Student Deadline Visualizer &copy; 2026 | Все данные хранятся локально</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer" role="log" aria-live="polite" aria-label="Уведомления"></div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal neumorphic-card">
+            <h2 id="editModalTitle" class="modal-title">Редактировать задачу</h2>
+            <form class="task-form" id="editForm" novalidate>
+                <input type="hidden" id="editTaskId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editSubject">Предмет</label>
+                        <input type="text" id="editSubject" required maxlength="100" autocomplete="off">
+                        <span class="error-message" id="editSubjectError" role="alert" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Описание</label>
+                        <input type="text" id="editDescription" required maxlength="200" autocomplete="off">
+                        <span class="error-message" id="editDescriptionError" role="alert" aria-live="polite"></span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editDeadlineDate">Дата дедлайна</label>
+                        <input type="date" id="editDeadlineDate" required>
+                        <span class="error-message" id="editDateError" role="alert" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDeadlineTime">Время дедлайна</label>
+                        <input type="time" id="editDeadlineTime" required>
+                        <span class="error-message" id="editTimeError" role="alert" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPriority">Приоритет</label>
+                        <select id="editPriority" required>
+                            <option value="low">Низкий</option>
+                            <option value="medium">Средний</option>
+                            <option value="high">Высокий</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEdit">Отмена</button>
+                    <button type="submit" class="btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Скрипт -->
+    <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "Student Deadline Visualizer",
+  "short_name": "DeadlineViz",
+  "description": "Визуализатор студенческих дедлайнов в стиле неоморфизм",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e8e8e8",
+  "theme_color": "#6c5ce7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "education"],
+  "lang": "ru-RU",
+  "dir": "ltr"
+}

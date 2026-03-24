@@ -1,0 +1,1184 @@
+/* ============================================
+   CSS Переменные (Светлая тема по умолчанию)
+   ============================================ */
+:root {
+    /* Основные цвета */
+    --bg-primary: #e8e8e8;
+    --bg-secondary: #e8e8e8;
+    --text-primary: #3d3d3d;
+    --text-secondary: #6b6b6b;
+    --text-muted: #9a9a9a;
+    
+    /* Неоморфные тени для светлой темы */
+    --shadow-light: -8px -8px 16px rgba(255, 255, 255, 0.7);
+    --shadow-dark: 8px 8px 16px rgba(166, 166, 166, 0.3);
+    --shadow-inset-light: -4px -4px 8px rgba(255, 255, 255, 0.7);
+    --shadow-inset-dark: 4px 4px 8px rgba(166, 166, 166, 0.3);
+    --shadow-pressed: inset 4px 4px 8px rgba(166, 166, 166, 0.3), 
+                      inset -4px -4px 8px rgba(255, 255, 255, 0.7);
+    
+    /* Акцентные цвета */
+    --accent-primary: #6c5ce7;
+    --accent-primary-hover: #5b4cdb;
+    --accent-secondary: #a29bfe;
+    
+    /* Цвета приоритетов */
+    --priority-low: #00b894;
+    --priority-medium: #fdcb6e;
+    --priority-high: #e17055;
+    
+    /* Цвета тепловой карты */
+    --stress-low: #00b894;
+    --stress-medium: #fdcb6e;
+    --stress-high: #e17055;
+    --stress-critical: #d63031;
+    
+    /* Цвета статусов */
+    --success: #00b894;
+    --danger: #d63031;
+    
+    /* Цвет ошибки валидации */
+    --error-color: #d63031;
+    
+    /* Размеры и отступы */
+    --border-radius-sm: 12px;
+    --border-radius-md: 20px;
+    --border-radius-lg: 28px;
+    --border-radius-xl: 35px;
+    
+    /* Анимации */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    
+    /* Размеры иконок */
+    --icon-size-sm: 1em;
+    --icon-size-md: 1.2em;
+    --icon-size-lg: 1.5rem;
+}
+
+/* ============================================
+   Темная тема (исправленный неоморфизм)
+   Используем приглушённые тени без ярких бликов
+   ============================================ */
+body.dark-theme {
+    --bg-primary: #2d2d2d;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #e8e8e8;
+    --text-secondary: #b8b8b8;
+    --text-muted: #7a7a7a;
+    
+    /* 
+     * ИСПРАВЛЕНИЕ: Тёмный неоморфизм
+     * Светлая тень: очень приглушённая (не белая!)
+     * Тёмная тень: более выраженная для глубины
+     */
+    --shadow-light: -6px -6px 12px rgba(255, 255, 255, 0.05);
+    --shadow-dark: 6px 6px 12px rgba(0, 0, 0, 0.5);
+    --shadow-inset-light: -3px -3px 6px rgba(255, 255, 255, 0.05);
+    --shadow-inset-dark: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    --shadow-pressed: inset 3px 3px 8px rgba(0, 0, 0, 0.5), 
+                      inset -3px -3px 8px rgba(255, 255, 255, 0.05);
+    
+    /* Уменьшенная интенсивность для hover-эффектов (на 70-80%) */
+    --shadow-hover-light: -4px -4px 10px rgba(255, 255, 255, 0.03);
+    --shadow-hover-dark: 4px 4px 10px rgba(0, 0, 0, 0.6);
+    
+    --accent-primary: #a29bfe;
+    --accent-primary-hover: #8e86f0;
+    --accent-secondary: #6c5ce7;
+}
+
+/* ============================================
+   Базовые стили
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background-color var(--transition-normal), 
+                color var(--transition-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Улучшенный фокус для доступности */
+*:focus-visible {
+    outline: 3px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.header {
+    margin-bottom: 30px;
+    padding: 20px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--accent-primary);
+}
+
+.header-controls {
+    display: flex;
+    gap: 12px;
+}
+
+/* ============================================
+   Кнопки и иконки
+   ============================================ */
+.btn-icon {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-icon:hover {
+    transform: translateY(-2px);
+}
+
+/* Исправленные hover-эффекты для тёмной темы */
+body:not(.dark-theme) .btn-icon:hover {
+    box-shadow: -10px -10px 20px rgba(255, 255, 255, 0.8), 
+                10px 10px 20px rgba(166, 166, 166, 0.35);
+}
+
+body.dark-theme .btn-icon:hover {
+    box-shadow: var(--shadow-hover-light), var(--shadow-hover-dark);
+}
+
+.btn-icon:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-pressed);
+}
+
+.btn-icon svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    color: inherit;
+}
+
+.btn-icon .icon-light,
+.btn-icon .icon-focus,
+.btn-icon .icon-profile {
+    display: block;
+}
+
+.btn-icon .icon-dark {
+    display: none;
+}
+
+body.dark-theme .btn-icon .icon-light {
+    display: none;
+}
+
+body.dark-theme .btn-icon .icon-dark {
+    display: block;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+    padding: 14px 28px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all var(--transition-fast);
+}
+
+.btn-primary svg,
+.btn-secondary svg,
+.btn-danger svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.btn-primary {
+    background: var(--accent-primary);
+    color: #fff;
+    box-shadow: 4px 4px 12px rgba(108, 92, 231, 0.3),
+                -4px -4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary:hover {
+    background: var(--accent-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 16px rgba(108, 92, 231, 0.4),
+                -6px -6px 16px rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.2),
+                inset -3px -3px 8px rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+body:not(.dark-theme) .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: -10px -10px 20px rgba(255, 255, 255, 0.8), 
+                10px 10px 20px rgba(166, 166, 166, 0.35);
+}
+
+body.dark-theme .btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover-light), var(--shadow-hover-dark);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-pressed);
+}
+
+.btn-secondary[aria-pressed="true"] {
+    box-shadow: var(--shadow-pressed);
+    color: var(--accent-primary);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: 4px 4px 12px rgba(214, 48, 49, 0.3),
+                -4px -4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 16px rgba(214, 48, 49, 0.4),
+                -6px -6px 16px rgba(255, 255, 255, 0.15);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.3),
+                inset -3px -3px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   Neumorphic Cards
+   ============================================ */
+.neumorphic-card {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    transition: all var(--transition-normal);
+}
+
+/* ============================================
+   Формы
+   ============================================ */
+.form-section {
+    animation: slideIn 0.5s ease;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 14px 18px;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    box-shadow: var(--shadow-inset-light), var(--shadow-inset-dark);
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    box-shadow: inset 3px 3px 8px rgba(166, 166, 166, 0.4),
+                inset -3px -3px 8px rgba(255, 255, 255, 0.8);
+}
+
+body.dark-theme .form-group input:focus,
+body.dark-theme .form-group select:focus {
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.5),
+                inset -3px -3px 8px rgba(255, 255, 255, 0.05);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+/* Сообщения об ошибках валидации */
+.error-message {
+    font-size: 0.8rem;
+    color: var(--error-color);
+    min-height: 1.2em;
+    display: block;
+}
+
+.form-group.input-error input,
+.form-group.input-error select {
+    box-shadow: inset 3px 3px 8px rgba(214, 48, 49, 0.3),
+                inset -3px -3px 8px rgba(255, 255, 255, 0.5);
+    border: 2px solid var(--error-color);
+}
+
+/* ============================================
+   Профиль пользователя
+   ============================================ */
+.profile-section {
+    animation: slideIn 0.5s ease;
+}
+
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-actions .btn-secondary,
+.profile-actions .btn-danger {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+}
+
+.profile-actions .btn-secondary svg,
+.profile-actions .btn-danger svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* ============================================
+   Тепловая карта
+   ============================================ */
+.heatmap-section {
+    animation: slideIn 0.5s ease 0.1s backwards;
+}
+
+.heatmap-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.heatmap-day {
+    aspect-ratio: 1;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+    position: relative;
+}
+
+.heatmap-day:hover {
+    transform: scale(1.05);
+}
+
+.heatmap-day .day-number {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.heatmap-day .day-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.heatmap-day .task-count-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.heatmap-day.today {
+    border: 2px solid var(--accent-primary);
+}
+
+.heatmap-day.no-tasks {
+    opacity: 0.6;
+}
+
+.heatmap-day.none {
+    background: var(--bg-primary);
+}
+
+.heatmap-day.low-stress {
+    background: var(--stress-low);
+}
+
+.heatmap-day.medium-stress {
+    background: var(--stress-medium);
+}
+
+.heatmap-day.high-stress {
+    background: var(--stress-high);
+}
+
+.heatmap-day.critical-stress {
+    background: var(--stress-critical);
+}
+
+.heatmap-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+}
+
+.legend-color.low-stress {
+    background: var(--stress-low);
+}
+
+.legend-color.medium-stress {
+    background: var(--stress-medium);
+}
+
+.legend-color.high-stress {
+    background: var(--stress-high);
+}
+
+.legend-color.critical-stress {
+    background: var(--stress-critical);
+}
+
+/* ============================================
+   Список задач
+   ============================================ */
+.tasks-section {
+    animation: slideIn 0.5s ease 0.2s backwards;
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tasks-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.task-count {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ============================================
+   Карточка задачи
+   ============================================ */
+.task-card {
+    background: var(--bg-primary);
+    border-radius: var(--border-radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-light), var(--shadow-dark);
+    transition: all var(--transition-fast);
+    animation: cardAppear 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    border-radius: var(--border-radius-md) 0 0 var(--border-radius-md);
+}
+
+.task-card.priority-low::before {
+    background: var(--priority-low);
+}
+
+.task-card.priority-medium::before {
+    background: var(--priority-medium);
+}
+
+.task-card.priority-high::before {
+    background: var(--priority-high);
+}
+
+body:not(.dark-theme) .task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: -10px -10px 24px rgba(255, 255, 255, 0.8), 
+                10px 10px 24px rgba(166, 166, 166, 0.35);
+}
+
+body.dark-theme .task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover-light), var(--shadow-hover-dark);
+}
+
+.task-card.completed {
+    opacity: 0.6;
+}
+
+.task-card.completed .task-title,
+.task-card.completed .task-subject {
+    text-decoration: line-through;
+}
+
+.task-card.urgent {
+    animation: pulse 2s infinite;
+}
+
+.task-card.urgent .urgent-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.task-card.urgent .urgent-badge svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.task-title {
+    flex: 1;
+}
+
+.task-subject {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.task-description {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.task-deadline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.task-deadline svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.task-deadline.urgent {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.task-priority-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.task-priority-badge svg {
+    width: 0.8rem;
+    height: 0.8rem;
+}
+
+.task-priority-badge.low {
+    background: var(--priority-low);
+    color: #fff;
+}
+
+.task-priority-badge.medium {
+    background: var(--priority-medium);
+    color: #333;
+}
+
+.task-priority-badge.high {
+    background: var(--priority-high);
+    color: #fff;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.task-actions .btn-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+}
+
+.task-actions .btn-icon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.task-actions .btn-icon.complete-btn {
+    color: var(--success);
+}
+
+.task-actions .btn-icon.edit-btn {
+    color: var(--accent-primary);
+}
+
+.task-actions .btn-icon.delete-btn {
+    color: var(--danger);
+}
+
+.task-actions .btn-icon.export-btn {
+    color: var(--accent-secondary);
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    display: none;
+}
+
+.empty-state.visible {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+.empty-icon {
+    width: 4rem;
+    height: 4rem;
+    color: var(--text-muted);
+    margin: 0 auto 15px;
+}
+
+.empty-state p {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.empty-hint {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* ============================================
+   Modal
+   ============================================ */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.visible {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+.modal-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+/* ============================================
+   Toast уведомления
+   ============================================ */
+.toast-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: var(--bg-primary);
+    padding: 16px 24px;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-dark), var(--shadow-light);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+    animation: toastSlideIn 0.4s ease;
+    border-left: 4px solid var(--accent-primary);
+}
+
+.toast svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex-shrink: 0;
+}
+
+.toast.success {
+    border-left-color: var(--success);
+}
+
+.toast.error {
+    border-left-color: var(--danger);
+}
+
+.toast.info {
+    border-left-color: var(--accent-primary);
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-fast);
+}
+
+.toast-close:hover {
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer {
+    margin-top: auto;
+    padding: 30px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   Утилиты
+   ============================================ */
+.hidden {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ============================================
+   Анимации
+   ============================================ */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Анимация pulse для светлой темы */
+@keyframes pulseLight {
+    0%, 100% {
+        box-shadow: var(--shadow-light), var(--shadow-dark);
+    }
+    50% {
+        box-shadow: -10px -10px 24px rgba(255, 255, 255, 0.8),
+                    10px 10px 24px rgba(166, 166, 166, 0.35);
+    }
+}
+
+/* Анимация pulse для тёмной темы */
+@keyframes pulseDark {
+    0%, 100% {
+        box-shadow: var(--shadow-light), var(--shadow-dark);
+    }
+    50% {
+        box-shadow: var(--shadow-hover-light), var(--shadow-hover-dark);
+    }
+}
+
+/* Применение анимации в зависимости от темы */
+body:not(.dark-theme) .task-card.urgent {
+    animation: pulseLight 2s infinite;
+}
+
+body.dark-theme .task-card.urgent {
+    animation: pulseDark 2s infinite;
+}
+
+/* ============================================
+   Адаптивность (Mobile First)
+   ============================================ */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .heatmap-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .tasks-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .tasks-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .task-card.urgent .urgent-badge svg {
+        display: none;
+    }
+    
+    .task-actions {
+        width: 100%;
+    }
+    
+    .task-actions .btn-icon {
+        flex: 1;
+    }
+    
+    .toast-container {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+    }
+    
+    .toast {
+        min-width: auto;
+    }
+    
+    .profile-actions {
+        flex-direction: column;
+    }
+    
+    .profile-actions .btn-secondary,
+    .profile-actions .btn-danger {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-container {
+        padding: 15px;
+    }
+    
+    .neumorphic-card {
+        padding: 20px;
+        border-radius: var(--border-radius-md);
+    }
+    
+    .heatmap-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    
+    .heatmap-day {
+        border-radius: var(--border-radius-sm);
+    }
+    
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .task-actions {
+        flex-direction: row;
+    }
+}
+
+/* ============================================
+   Focus Mode (Режим фокусировки)
+   ============================================ */
+body.focus-mode .task-card.completed {
+    display: none;
+}
+
+body.focus-mode .task-card:not(.urgent) {
+    opacity: 0.3;
+    filter: grayscale(0.8);
+}
+
+body.focus-mode .focus-toggle {
+    box-shadow: var(--shadow-pressed);
+}
+
+body.dark-theme.focus-mode .focus-toggle {
+    box-shadow: var(--shadow-pressed);
+}
+
+/* ============================================
+   Печатные стили
+   ============================================ */
+@media print {
+    .header-controls,
+    .form-section,
+    .tasks-controls,
+    .task-actions,
+    .toast-container,
+    .profile-section {
+        display: none !important;
+    }
+    
+    .task-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+    <title>Страница не найдена — 404</title>
+    <style>
+        :root {
+            --bg-primary: #e8e8e8;
+            --text-primary: #3d3d3d;
+            --text-secondary: #6b6b6b;
+            --accent-primary: #6c5ce7;
+            --shadow-light: -8px -8px 16px rgba(255, 255, 255, 0.7);
+            --shadow-dark: 8px 8px 16px rgba(166, 166, 166, 0.3);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #2d2d2d;
+                --text-primary: #e8e8e8;
+                --text-secondary: #b8b8b8;
+                --shadow-light: -6px -6px 12px rgba(255, 255, 255, 0.05);
+                --shadow-dark: 6px 6px 12px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .error-container {
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 28px;
+            background: var(--bg-primary);
+            box-shadow: var(--shadow-light), var(--shadow-dark);
+        }
+
+        .error-code {
+            font-size: 6rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .error-message {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--accent-primary);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 4px 4px 12px rgba(108, 92, 231, 0.3),
+                        -4px -4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        .home-link:hover {
+            background: #5b4cdb;
+            transform: translateY(-2px);
+        }
+
+        .home-icon {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        svg {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Страница не найдена</h1>
+        <p class="error-message">
+            К сожалению, страница, которую вы ищете, не существует или была перемещена.
+        </p>
+        <a href="./" class="home-link">
+            <svg class="home-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Вернуться на главную
+        </a>
+    </div>
+</body>
+</html>
